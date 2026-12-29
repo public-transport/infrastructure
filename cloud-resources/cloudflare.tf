@@ -161,6 +161,15 @@ resource "cloudflare_dns_record" "public_transport_earth_umami" {
   ttl     = 1
 }
 
+resource "cloudflare_dns_record" "public_transport_earth_transmodel" {
+  zone_id = cloudflare_zone.public_transport_earth.id
+  type    = "CNAME"
+  name    = "transmodel.public-transport.earth"
+  content = "juliuste.github.io"
+  proxied = false
+  ttl     = 1
+}
+
 # records for bahn.guru
 
 resource "cloudflare_dns_record" "bahn_guru_root" {
